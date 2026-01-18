@@ -42,6 +42,12 @@ class ViewController: UIViewController {
         $0.textAlignment = .center
     }
     
+    private lazy var backButton = UIButton(type: .system).then {
+        $0.setImage(UIImage(systemName: "chevron.left"), for: .normal)
+        $0.tintColor = .black
+        $0.addTarget(self, action: #selector(backButtonTapped), for: .touchUpInside)
+    }
+    
     private let statusBarBackgroundView = UIView().then {
         $0.backgroundColor = .white
     }
@@ -63,7 +69,6 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
-        navigationController?.isNavigationBarHidden = true
         setupLayout()
         configureViewControllers()
     }
@@ -77,6 +82,7 @@ class ViewController: UIViewController {
         view.addSubview(menuContainerView)
         
         customNavigationBar.addSubview(titleLabel)
+        customNavigationBar.addSubview(backButton)
         
         menuContainerView.addSubview(stackView)
         menuContainerView.addSubview(indicatorView)
@@ -98,6 +104,12 @@ class ViewController: UIViewController {
         
         titleLabel.snp.makeConstraints {
             $0.center.equalToSuperview()
+        }
+        
+        backButton.snp.makeConstraints {
+            $0.leading.equalToSuperview().offset(16)
+            $0.centerY.equalToSuperview()
+            $0.size.equalTo(44)
         }
         
         menuContainerView.snp.makeConstraints { make in
@@ -142,6 +154,10 @@ class ViewController: UIViewController {
         if let scrollView = pageViewController.view.subviews.first(where: { $0 is UIScrollView }) as? UIScrollView {
             scrollView.delegate = self
         }
+    }
+    
+    @objc private func backButtonTapped() {
+        navigationController?.popViewController(animated: true)
     }
     
     @objc private func menuTapped(_ sender: UIButton) {
