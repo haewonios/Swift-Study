@@ -5,7 +5,6 @@ struct StickyHeaderView: View {
     
     let navHeight: CGFloat = 44
     let menuHeight: CGFloat = 50
-    let tabCount: Int = 3
     var backAction: (() -> Void)?
     
     var body: some View {
@@ -33,7 +32,7 @@ struct StickyHeaderView: View {
                         }
                         
                         Spacer()
-                        Text("SwiftUI Header")
+                        Text("나는야 헤더")
                             .font(.headline)
                         Spacer()
                         
@@ -46,13 +45,13 @@ struct StickyHeaderView: View {
                 // 탭 메뉴
                 VStack(spacing: 0) {
                     HStack(spacing: 0) {
-                        ForEach(0..<tabCount, id: \.self) { index in
+                        ForEach(0..<viewModel.headerItems.count, id: \.self) { index in
                             Button {
                                 withAnimation {
                                     viewModel.selection = index
                                 }
                             } label: {
-                                Text("메뉴 \(index + 1)")
+                                Text(viewModel.headerItems[index].name)
                                     .foregroundColor(viewModel.selection == index ? .black : .gray)
                                     .font(.system(size: 16, weight: viewModel.selection == index ? .bold : .regular))
                                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -63,7 +62,7 @@ struct StickyHeaderView: View {
                     
                     // 인디케이터
                     GeometryReader { proxy in
-                        let width = proxy.size.width / CGFloat(tabCount)
+                        let width = proxy.size.width / CGFloat(viewModel.headerItems.count)
                         Rectangle()
                             .fill(Color.blue)
                             .frame(width: width, height: 3)

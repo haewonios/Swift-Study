@@ -7,6 +7,13 @@ import Combine
 class HeaderViewModel: ObservableObject {
     @Published var selection: Int = 0
     @Published var scrollOffset: CGFloat = 0
+    
+    public let headerItems: [HeaderItem] = [
+        HeaderItem(name: "네이버 웹툰", link: URL(string: "https://m.comic.naver.com")),
+        HeaderItem(name: "카카오 웹툰", link: URL(string: "https://webtoon.kakao.com")),
+        HeaderItem(name: "리디", link: URL(string: "https://ridibooks.com/webtoon")),
+        HeaderItem(name: "네이버 시리즈", link: URL(string: "https://m.series.naver.com")),
+    ]
 }
 
 class HostingViewController: UIViewController {
@@ -31,9 +38,11 @@ class HostingViewController: UIViewController {
     private let pageViewController = UIPageViewController(transitionStyle: .scroll, navigationOrientation: .horizontal)
     
     private lazy var viewControllers: [UIViewController] = {
-        let aVC = AViewController()
-        aVC.delegate = self // ScrollDelegate 연결
-        return [aVC, BViewController(), CViewController()]
+        return viewModel.headerItems.map { item in
+            let webVC = BaseWebViewController(url: item.link)
+            webVC.delegate = self
+            return webVC
+        }
     }()
     
     private var currentIndex: Int = 0
@@ -59,21 +68,12 @@ class HostingViewController: UIViewController {
     }
     
     private func updateContentInsets() {
-        // 모든 자식 뷰컨트롤러의 스크롤뷰 Inset 업데이트
-        let height = headerFullHeight
+        let topHeight = headerFullHeight
         
-        // 특히 AViewController
-        if let aVC = viewControllers.first as? AViewController,
-           let scrollView = aVC.view.subviews.first(where: { $0 is UIScrollView }) as? UIScrollView {
-            
-            // 이미 설정되어 있으면 pass (무한 루프 방지)
-            if scrollView.contentInset.top != height {
-                scrollView.contentInset = .init(top: height, left: 0, bottom: 0, right: 0)
-                scrollView.scrollIndicatorInsets = .init(top: height, left: 0, bottom: 0, right: 0)
-                // 초기 오프셋 설정 (제일 처음 한 번만)
-                if scrollView.contentOffset.y == 0 {
-                     scrollView.contentOffset = .init(x: 0, y: -height)
-                }
+        // 모든 BaseWebViewController의 인셋 업데이트
+        viewControllers.forEach { vc in
+            if let webVC = vc as? BaseWebViewController {
+                webVC.updateContentInset(top: topHeight)
             }
         }
     }
