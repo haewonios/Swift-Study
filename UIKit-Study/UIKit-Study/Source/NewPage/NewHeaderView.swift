@@ -51,6 +51,18 @@ struct NewHeaderView: View {
                 }
                 .frame(height: navHeight)
                 .background(Color.white)
+                .blur(radius: abs(viewModel.scrollOffset) / 20)
+                .opacity(1.0 + Double(viewModel.scrollOffset) / Double(navHeight))
+                .mask(
+                    LinearGradient(
+                        stops: [
+                            .init(color: .clear, location: 0),
+                            .init(color: .black, location: 0.25)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 
                 // Tab Menu
                 VStack(spacing: 0) {

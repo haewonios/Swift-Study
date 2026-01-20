@@ -1,5 +1,5 @@
 import UIKit
-import WebKit
+internal import WebKit
 import SnapKit
 
 class BaseWebViewController: UIViewController {
