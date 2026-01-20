@@ -13,7 +13,8 @@ class MainViewController: UIViewController {
     
     private let items: [(String, UIViewController)] = [
         ("🌱 PageViewController", ViewController()),
-        ("🔥 SwiftUI Header + PageViewController", HostingViewController())
+        ("🔥 SwiftUI Header + PageViewController", HostingViewController()),
+        ("✨ New ViewController", NewViewController())
     ]
     
     let navHeight: CGFloat = 44
