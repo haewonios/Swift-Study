@@ -8,13 +8,15 @@
 import UIKit
 import SnapKit
 import Then
+import SwiftUI
 
 class MainViewController: UIViewController {
     
     private let items: [(String, UIViewController)] = [
         ("🌱 PageViewController", ViewController()),
         ("🔥 SwiftUI Header + PageViewController", HostingViewController()),
-        ("✨ New ViewController", NewViewController())
+        ("✨ New ViewController", NewViewController()),
+        ("💎 SwiftUI Sample View", UIHostingController(rootView: SampleSwiftUIView()))
     ]
     
     let navHeight: CGFloat = 44
